@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para Você ❤️</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ff9fd6, #ff74a4);
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+    }
+
+    #heart {
+        position: absolute;
+        font-size: 50px;
+        cursor: pointer;
+        transition: transform 0.2s;
+        padding: 20px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(6px);
+    }
+
+    #explosion {
+        position: absolute;
+        font-size: 40px;
+        display: none;
+        animation: boom 0.5s ease-out;
+    }
+
+    @keyframes boom {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: scale(2); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="heart">💖</div>
+<div id="explosion">💥</div>
+
+<script>
+    const heart = document.getElementById("heart");
+    const explosion = document.getElementById("explosion");
+
+    const frases = [
+        "Você é meu lugar favorito.",
+        "Seu sorriso vale o dia inteiro.",
+        "Eu adoraria estar com você agora.",
+        "Meu coração corre por sua causa.",
+        "Você deixa o mundo mais bonito.",
+        "A melhor parte do meu dia tem você.",
+        "Queria que você soubesse o bem que me faz.",
+        "Nada é tão doce quanto você.",
+        "Você é a poesia que eu não sabia escrever.",
+        "Por você, meu coração sempre foge."
+    ];
+
+    function moveHeart() {
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 150);
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+
+        heart.innerHTML = "💖<br>" + frases[Math.floor(Math.random() * frases.length)];
+    }
+
+    heart.addEventListener("mouseover", moveHeart);
+
+    heart.addEventListener("click", () => {
+        explosion.style.left = heart.style.left;
+        explosion.style.top = heart.style.top;
+        explosion.style.display = "block";
+
+        setTimeout(() => explosion.style.display = "none", 500);
+    });
+
+    moveHeart();
+</script>
+
+</body>
+</html>
